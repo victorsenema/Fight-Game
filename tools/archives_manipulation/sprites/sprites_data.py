@@ -2,8 +2,7 @@ import cv2
 import numpy as np
 from pathlib import Path
 
-from tools.archives_manipulation import json_reader
-from tools.data_manager import characters_data_manager
+from tools.archives_manipulation import data_manager
 
 
 def read_image(image_path: Path):
@@ -17,6 +16,8 @@ def get_image_info(image_path: Path):
     return {"width": width, "height": height}
 
 
+# TEST FUNCTIONS
+
 def print_info():
     print_characters_image_info()
     print_stage_image_info()
@@ -24,16 +25,16 @@ def print_info():
 def print_characters_image_info():
     ROOT = Path(__file__).resolve().parent.parent.parent.parent
 
-    paths = json_reader.get_json_data(ROOT / "data" / "data_paths" / "paths.json")
+    paths = data_manager.get_json_data(ROOT / "data" / "data_paths" / "paths.json")
 
     for char_name, char_rel_path in paths["characters"].items():
         char_path = ROOT / char_rel_path
-        data = json_reader.get_json_data(char_path)
+        data = data_manager.get_json_data(char_path)
         if data is None:
             continue
 
-        folder = ROOT / characters_data_manager.get_folder(data, char_path)
-        sprites = characters_data_manager.get_sprites(data, char_path)
+        folder = ROOT / data_manager.get_key(data,"folder",char_path)
+        sprites = data_manager.get_key(data,"sprites", char_path)
         print(f"\n{char_path.name}")
 
         char_info = {}
@@ -68,23 +69,19 @@ def print_characters_image_info():
 def print_stage_image_info():
     ROOT = Path(__file__).resolve().parent.parent.parent.parent
 
-    paths = json_reader.get_json_data(ROOT / "data" / "data_paths" / "paths.json")
+    paths = data_manager.get_json_data(ROOT / "data" / "data_paths" / "paths.json")
 
     for stage_name, stage_rel_path in paths["stages"].items():
         stage_path = ROOT / stage_rel_path
-        data = json_reader.get_json_data(stage_path)
+        data = data_manager.get_json_data(stage_path)
         if data is None:
             continue
 
-        for key in ("folder", "variants"):
-            if key not in data:
-                raise KeyError(f"'{key}' missing in {stage_path}")
-
-        folder = ROOT / data["folder"]
+        folder = ROOT / data_manager.get_key(data, "folder", stage_path)
         print(f"\n{stage_name}")
 
         stage_info = {}
-        for variant_name, layers in data["variants"].items():
+        for variant_name, layers in data_manager.get_key(data, "variants", stage_path).items():
             print(f"  [{variant_name}]")
 
             variant_info = {}
