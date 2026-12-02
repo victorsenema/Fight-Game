@@ -1,1 +1,4 @@
-pygame-ce
+glfw
+PyOpenGL
+numpy
+pillow
