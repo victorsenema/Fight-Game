@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 from pathlib import Path
 
-from tools.archives_manipulation import data_manager
+from src.data import json_loader
 
 
 def read_image(image_path: Path):
@@ -25,16 +25,16 @@ def print_info():
 def print_characters_image_info():
     ROOT = Path(__file__).resolve().parent.parent.parent.parent
 
-    paths = data_manager.get_json_data(ROOT / "data" / "data_paths" / "paths.json")
+    paths = json_loader.get_json_data(ROOT / "data" / "data_paths" / "paths.json")
 
     for char_name, char_rel_path in paths["characters"].items():
         char_path = ROOT / char_rel_path
-        data = data_manager.get_json_data(char_path)
+        data = json_loader.get_json_data(char_path)
         if data is None:
             continue
 
-        folder = ROOT / data_manager.get_key(data,"folder",char_path)
-        sprites = data_manager.get_key(data,"sprites", char_path)
+        folder = ROOT / json_loader.get_key(data,"folder",char_path)
+        sprites = json_loader.get_key(data,"sprites", char_path)
         print(f"\n{char_path.name}")
 
         char_info = {}
@@ -69,19 +69,19 @@ def print_characters_image_info():
 def print_stage_image_info():
     ROOT = Path(__file__).resolve().parent.parent.parent.parent
 
-    paths = data_manager.get_json_data(ROOT / "data" / "data_paths" / "paths.json")
+    paths = json_loader.get_json_data(ROOT / "data" / "data_paths" / "paths.json")
 
     for stage_name, stage_rel_path in paths["stages"].items():
         stage_path = ROOT / stage_rel_path
-        data = data_manager.get_json_data(stage_path)
+        data = json_loader.get_json_data(stage_path)
         if data is None:
             continue
 
-        folder = ROOT / data_manager.get_key(data, "folder", stage_path)
+        folder = ROOT / json_loader.get_key(data, "folder", stage_path)
         print(f"\n{stage_name}")
 
         stage_info = {}
-        for variant_name, layers in data_manager.get_key(data, "variants", stage_path).items():
+        for variant_name, layers in json_loader.get_key(data, "variants", stage_path).items():
             print(f"  [{variant_name}]")
 
             variant_info = {}
@@ -101,3 +101,8 @@ def print_stage_image_info():
                 print(f"    {layer:15} {info['width']}x{info['height']}")
 
             stage_info[variant_name] = variant_info
+
+
+if __name__ == "__main__":
+
+    print_info()
