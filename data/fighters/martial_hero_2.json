@@ -2,22 +2,24 @@
     "folder": "assets/fighters/martial_hero_02/Sprites",
 
     "sprites": {
-        "attack1": ["Attack1.png", "Attack2.png"],
-        "take_hit": "Take_Hit.png",
         "idle": "Idle.png",
         "run": "Run.png",
         "jump": "Jump.png",
         "fall": "Fall.png",
+        "attack1": "Attack1.png",
+        "attack2": "Attack2.png",
+        "take_hit": "Take_Hit.png",
         "death": "Death.png"
     },
 
-    "sprites_frames_quantity":{
-        "attack1": [4,4],
-        "take_hit": 3,
+    "sprites_frames_quantity": {
         "idle": 4,
         "run": 8,
         "jump": 2,
         "fall": 2,
+        "attack1": 4,
+        "attack2": 4,
+        "take_hit": 3,
         "death": 7
     }
 }

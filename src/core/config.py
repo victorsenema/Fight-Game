@@ -14,6 +14,10 @@ SPEED = 2 # 2 PIXELS PER TICK
 MAX_HP = 100
 DAMAGE = 10
 
+#  CHAR ANIMATIONS CONFIG
+ANIM_SPEED = 6
+ANIMATIONS = ["idle", "run", "jump", "fall"]
+
 # KEYS CONFIG
 P1_KEYS = { "left"  : glfw.KEY_A,
             "right" : glfw.KEY_D,
