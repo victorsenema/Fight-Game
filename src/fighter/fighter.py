@@ -3,7 +3,12 @@ import src.core.animation as animation
 import src.core.mat3 as mat3
 import src.render.primitives as primitives
 
-class fighter:
+def spawn_fighter(name1, name2):
+    fighter1 = Fighter(name1, config.SPAWNS[0], 1)
+    fighter2 = Fighter(name2, config.SPAWNS[1], -1)
+    return fighter1, fighter2
+
+class Fighter:
     def __init__ (self, name, x, facing):
         self.data = config.FIGHTERS[name]
         self.anims = animation.load_animations(name)
@@ -26,7 +31,7 @@ class fighter:
             self.facing = -1
 
     def update(self):
-        self.anims[self.current].update(self.anims)
+        self.anims[self.current].update()
 
     def matrix(self):
         T = mat3.translate(self.x, self.y)
@@ -34,7 +39,7 @@ class fighter:
         return mat3.multiply(T, S)
 
     def draw(self):
-        anim = self.anims
+        anim = self.anims[self.current]
         texture = anim.texture
         w = texture[1] / anim.frames
         h = texture[2]
@@ -42,10 +47,22 @@ class fighter:
 
         M = self.matrix()
         x0, y0 = mat3.apply(M, -px, -py)
-        xf, yf = mat3.aplly(M, w - px, py)
+        xf, yf = mat3.apply(M, w - px, h -py)
         u0, u1 = anim.get_uv()
 
         primitives.drawQuad(texture,x0,y0,xf,yf,u0,u1)
 
     def clamp_to_screen(self):
         self.x = max(18, min(self.x, config.GAME_W -18))
+
+    def move(self, inp):
+        if inp["left"]:
+            self.x -= config.SPEED
+            self.set_anim("run")
+        elif inp["right"]:
+            self.x += config.SPEED
+            self.set_anim("run")
+        else:
+            self.set_anim("idle")
+
+        self.clamp_to_screen()

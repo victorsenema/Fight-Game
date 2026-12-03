@@ -18,6 +18,9 @@ DAMAGE = 10
 ANIM_SPEED = 6
 LOOP_ANIMS = ["idle", "run", "jump", "fall"]
 
+# SPAWN POINTS
+SPAWNS = [36, GAME_W-36]
+
 # KEYS CONFIG
 P1_KEYS = { "left"  : glfw.KEY_A,
             "right" : glfw.KEY_D,
