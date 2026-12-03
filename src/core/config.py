@@ -16,7 +16,7 @@ DAMAGE = 10
 
 #  CHAR ANIMATIONS CONFIG
 ANIM_SPEED = 6
-ANIMATIONS = ["idle", "run", "jump", "fall"]
+LOOP_ANIMS = ["idle", "run", "jump", "fall"]
 
 # KEYS CONFIG
 P1_KEYS = { "left"  : glfw.KEY_A,
@@ -32,15 +32,15 @@ P2_KEYS = { "left"  : glfw.KEY_LEFT,
 # FIGHTERS
 FIGHTERS = {
     "martial_hero": {
-        "pivot":         (95, 122),
-        "hurtbox":       (-18, -54, 18, 0),
-        "hitbox":        (15, -60, 88, -10),
+        "pivot":         (95, 78),
+        "hurtbox":       (-18, 0, 18, 54),
+        "hitbox":        (15, 10, 88, 60),
         "active_frames": (4, 5),
     },
     "martial_hero_2": {
-        "pivot":         (98, 128),
-        "hurtbox":       (-18, -54, 18, 0),
-        "hitbox":        (15, -60, 88, -10),
+        "pivot":         (98, 72),
+        "hurtbox":       (-18, 0, 18, 54),
+        "hitbox":        (15, 10, 88, 60),
         "active_frames": (2, 2),
     },
 }

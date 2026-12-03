@@ -31,7 +31,7 @@ class Animation:
     def finished(self):
         return not self.loop and self.tick >= self.frames * config.ANIM_SPEED
 
-    def get_uv(self):  # <-
+    def get_uv(self):
         i = self.current_frame()
         return i / self.frames, (i + 1) / self.frames
 
